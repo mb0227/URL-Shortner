@@ -17,7 +17,7 @@ async function createURL(req, res) {
         }
     )
 
-    return res.json({ ID: id })
+    return res.render("createURL", { ID: id })
 }
 
 async function redirectUrl(req, res) {

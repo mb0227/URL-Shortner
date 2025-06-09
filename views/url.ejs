@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URLs</title>
+</head>
+
+<body>
+    <% if (urls) { %>
+        <table>
+            <thead>
+                <th>
+                    No.
+                </th>
+                <th>
+                    Short ID
+                </th>
+                <th>
+                    Clicks
+                </th>
+                <th>
+                    Redirect URL
+                </th>
+            </thead>
+            <% urls.forEach( (url, i)=> { %>
+                <tr>
+                    <td>
+                        <%= i + 1 %>
+                    </td>
+                    <td>
+                        <%= url.shortId %>
+                    </td>
+                    <td>
+                        <%= url.visitHistory.length %>
+                    </td>
+                    <td>
+                        <%= url.redirectURL %>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+        <% } %>
+</body>
+
+</html>
