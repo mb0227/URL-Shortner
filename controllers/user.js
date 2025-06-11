@@ -1,5 +1,6 @@
 const User = require("../models/user")
 const { v4: uuidv4 } = require('uuid');
+const { setUser, getUser } = require("../services/auth")
 
 async function signUp(req, res){
     const body = req.body
@@ -18,10 +19,6 @@ async function signUp(req, res){
 
 async function signIn(req, res){
     const body = req.body
-
-    const uid = uuidv4();
-
-    console.log(uid)
     
     if(!body.username || !body.password){
         return res.json( {error: "username and password are required"} )
@@ -32,8 +29,11 @@ async function signIn(req, res){
         password: body.password
     } )
 
-    if(!user) return res.render("signIn", { error: "invalid credentitals" } )
+    if(!user) return res.render("signIn", { error: "invalid credentitals" } )   
 
+    const uid = uuidv4()
+    setUser(uid, user)
+    res.cookie("uid", uid)
     return res.redirect("/")
 }
 
