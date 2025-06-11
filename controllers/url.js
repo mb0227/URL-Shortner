@@ -1,5 +1,6 @@
 const shortID = require("shortid")
 const URL = require("../models/url")
+const { getUser } = require("../services/auth")
 
 async function createURL(req, res) {
     const body = req.body
@@ -8,12 +9,15 @@ async function createURL(req, res) {
         return res.status("400").json({ error: "url required" })
     }
 
+    user = getUser(req.cookies?.uid)
     const id = shortID.generate()
+
     await URL.create(
         {
             shortId: id,
             redirectURL: body.url,
             visitHistory: [],
+            userId: user._id,
         }
     )
 
@@ -31,7 +35,13 @@ async function redirectUrl(req, res) {
             },
         },
     })
-    res.redirect(url.redirectURL)
+    return res.redirect(url.redirectURL)
 }
 
-module.exports = { redirectUrl, createURL }
+async function displayURLs(req, res) {
+  const userId = getUser(req.cookies?.uid)._id
+  const urls = await URL.find( {userId: userId} )
+  return res.render("url", { urls  })
+}
+
+module.exports = { redirectUrl, createURL, displayURLs }

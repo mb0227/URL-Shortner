@@ -3,11 +3,11 @@ const { getUser } = require("../services/auth")
 async function restrict(req, res, next) {
     const uid = req.cookies?.uid
 
-    if(!uid) return res.render("signIn", { error: "log in to access service" } )
+    if(!uid) return res.redirect("/api/auth/signIn")
     
     const user = getUser(uid)
 
-    if(!user) return res.render("signIn", { error: "user does not exist" } )
+    if(!user) return res.redirect("/api/auth/signIn")
 
     req.user = user
     next()
