@@ -32,9 +32,8 @@ async function signIn(req, res){
     if(!user) return res.render("signIn", { error: "invalid credentitals" } )   
 
     const token = setUser(user)
-    res.cookie("uid", token)
 
-    return res.redirect("/")
+    return res.json({ token: token })
 }
 
 module.exports = { signUp, signIn }

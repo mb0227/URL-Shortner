@@ -1,11 +1,13 @@
 const { getUser } = require("../services/auth")
 
 async function restrict(req, res, next) {
-    const uid = req.cookies?.uid
+    const header = req.headers["authorization"]
 
-    if(!uid) return res.redirect("/api/auth/signIn")
+    if(!header) return res.redirect("/api/auth/signIn")
     
-    const user = getUser(uid)
+    const token = header.split("Bearer ")[1]
+    
+    const user = getUser(token)
 
     if(!user) return res.redirect("/api/auth/signIn")
 
