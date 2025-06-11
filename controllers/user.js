@@ -11,10 +11,11 @@ async function signUp(req, res){
 
     const savedUser = await User.create( {
         username: body.username,
-        password: body.password
+        password: body.password,
+        role: body.role,
     } )
 
-    return res.json(savedUser)
+    return res.redirect("/api/auth/signIn")
 }
 
 async function signIn(req, res){
@@ -28,12 +29,12 @@ async function signIn(req, res){
         username: body.username,
         password: body.password
     } )
-
+    
     if(!user) return res.render("signIn", { error: "invalid credentitals" } )   
 
     const token = setUser(user)
-
-    return res.json({ token: token })
+    res.cookie("uid", token)
+    return res.redirect("/")
 }
 
 module.exports = { signUp, signIn }

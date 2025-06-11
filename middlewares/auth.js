@@ -1,18 +1,29 @@
 const { getUser } = require("../services/auth")
 
 async function restrict(req, res, next) {
-    const header = req.headers["authorization"]
-
-    if(!header) return res.redirect("/api/auth/signIn")
+    const uid = req.cookies?.uid
     
-    const token = header.split("Bearer ")[1]
-    
-    const user = getUser(token)
+    if (!uid) return res.redirect("/api/auth/signIn")
 
-    if(!user) return res.redirect("/api/auth/signIn")
+    const user = getUser(uid)
+
+    if (!user) return res.redirect("/api/auth/signIn")
 
     req.user = user
     next()
 }
 
-module.exports = restrict
+function restrictRole(roles = []) {
+    return function (req, res, next) {
+        if (!req.user) return res.redirect("/api/auth/signIn")
+
+        console.log("Role", req.user.role)
+        console.log("Roles", roles)
+        
+        if (!req.user.role || !roles.includes(req.user.role)) return res.status(401).end("Unauthorized")
+
+        return next()
+    }
+}
+
+module.exports = { restrict, restrictRole }
