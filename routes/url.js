@@ -6,7 +6,6 @@ const router = express.Router();
 const URL = require('../models/url');
 
 router.get('/:id', redirectUrl)
-
 router.post('/', createURL)
 
 module.exports = router

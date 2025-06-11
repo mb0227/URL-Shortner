@@ -17,7 +17,7 @@ async function createURL(req, res) {
         }
     )
 
-    return res.render("createURL", { ID: id })
+    return res.render("createURL", { ID: id, port: process.env.PORT })
 }
 
 async function redirectUrl(req, res) {

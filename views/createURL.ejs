@@ -7,15 +7,13 @@
 </head>
 <body>
 
-    
     <h1>Create a short URL</h1>
     <% if (locals.ID) { %>
         <div>
-            Short URL generated at: http://localhost:8000/url/<%= ID %>
+            Short URL generated at: http://localhost:<%= port %>/url/<%= ID %>
         </div>
     <% } %>
     <div>
-
         <form action="/url" method="post">
             <label> Enter URL</label>
             <input type="text" name="url" required placeholder="https://www.google.com">

@@ -2,12 +2,11 @@ const express = require('express');
 const dotenv = require('dotenv');
 const path = require("path")
 
-const URL = require("./models/url")
-
 const connectDB = require("./config/db")
 
 const urlRouter = require("./routes/url")
 const staticRouter = require("./routes/staticRouter")
+const userRouter = require("./routes/user")
 
 const app = express();
 
@@ -22,6 +21,7 @@ app.use(express.json())
 app.use(express.urlencoded( {extended: false} ))
 
 app.use("/url", urlRouter)
+app.use("/api/auth", userRouter)
 app.use("/", staticRouter)
 
 app.listen(process.env.PORT || 3000, () => {
