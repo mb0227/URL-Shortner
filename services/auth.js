@@ -1,11 +1,19 @@
-const map = new Map()
+const jwt = require("jsonwebtoken")
 
-function setUser(uid, user){
-    map.set(uid, user)
+function setUser(user){
+    return jwt.sign({
+        _id: user._id,
+        username: user.username,
+    }, process.env.JWT_SECRET)
 }
 
-function getUser(id){
-    return map.get(id)
+function getUser(token){
+    if (!token) return null
+    try{
+        return jwt.verify(token, process.env.JWT_SECRET)
+    } catch (e) { 
+        return null
+    }
 }
 
 module.exports = { setUser, getUser }
